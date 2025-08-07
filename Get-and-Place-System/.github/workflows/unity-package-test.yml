@@ -1,0 +1,51 @@
+name: Unity Package Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - uses: actions/cache@v3
+      with:
+        path: Library
+        key: Library-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+        restore-keys: |
+          Library-
+    
+    - uses: game-ci/unity-test-runner@v2
+      id: tests
+      env:
+        UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      with:
+        githubToken: ${{ secrets.GITHUB_TOKEN }}
+        
+    - uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: Test results
+        path: ${{ steps.tests.outputs.artifactsPath }}
+
+  package:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Create Unity Package
+      run: |
+        zip -r ollama-ai-unity-package.zip . -x "*.git*" "*.github*" "Tests/*" ".DS_Store" "Thumbs.db"
+        
+    - uses: actions/upload-artifact@v3
+      with:
+        name: Unity Package
+        path: ollama-ai-unity-package.zip

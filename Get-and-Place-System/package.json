@@ -1,0 +1,33 @@
+{
+    "name": "com.Mysticals.ollama-ai-unity",
+    "version": "1.0.0",
+    "displayName": "Ollama AI Get & Place System",
+    "description": "AI-powered asset placement system for Unity using Ollama local LLM integration",
+    "unity": "2021.3",
+    "unityRelease": "0f1",
+    "documentationUrl": "https://github.com/yourcompany/ollama-ai-unity",
+    "changelogUrl": "https://github.com/yourcompany/ollama-ai-unity/blob/main/CHANGELOG.md",
+    "licensesUrl": "https://github.com/yourcompany/ollama-ai-unity/blob/main/LICENSE.md",
+    "keywords": [
+        "AI",
+        "Ollama",
+        "Asset Placement",
+        "Level Design",
+        "Automation"
+    ],
+    "author": {
+        "name": "Your Company Name",
+        "email": "contact@yourcompany.com",
+        "url": "https://yourcompany.com"
+    },
+    "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.0.2"
+    },
+    "samples": [
+        {
+        "displayName": "Basic Setup",
+        "description": "Basic scene setup with example assets",
+        "path": "Samples~/BasicSetup"
+        }
+    ]
+}

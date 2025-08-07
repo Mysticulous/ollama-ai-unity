@@ -1,5 +1,6 @@
-
-# Ollama AI Get & Place System for Unity
+  <img width="913" height="323" alt="ollama-unity-icon" src="https://github.com/user-attachments/assets/a475cdff-56a4-4226-ae7c-f503a6150ee7" />
+# Ollama
+ AI Get & Place System for Unity
 
 An intelligent asset placement system that uses Ollama AI to understand natural language commands and automatically place objects in your Unity scenes.
 
